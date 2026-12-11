@@ -1630,22 +1630,32 @@ function orderText() {
   const pk = packBoxes(n), lines = Object.keys(box).map(id => `• ${box[id]} × ${FL[id].name}`);
   return `Hi Special Delicakes! I'd like to order ${boxLabel(pk)} (${n} pcs) of ensaymada:\n${lines.join('\n')}\nTotal: ${peso(pk.cost)}\n\nName:\nPickup or delivery:\nDate/time:\nThank you!`;
 }
-async function copyText(text) {
-  try { await navigator.clipboard.writeText(text); return true; } catch (_) {
-    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
-    let ok = false; try { ok = document.execCommand('copy'); } catch (__) {} ta.remove(); return ok;
-  }
+function copySync(text) {            // works inside the tap on iPhone and Android, before the page loses focus
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+  document.body.appendChild(ta); ta.focus(); ta.select(); try { ta.setSelectionRange(0, text.length); } catch (_) {}
+  let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+  ta.remove(); return ok;
 }
-async function sendOrder() {
+async function copyText(text) {
+  if (copySync(text)) return true;
+  try { await navigator.clipboard.writeText(text); return true; } catch (_) { return false; }
+}
+function sendOrder() {
   const text = orderText();
-  const win = msgUrl ? window.open(msgUrl, '_blank', 'noopener') : null;   // open first, inside the tap
-  const ok = text ? await copyText(text) : false;
   const man = document.getElementById('bpManual');
-  man.hidden = !text || ok;
-  if (text && !ok) { const ta = document.getElementById('bpManualText'); ta.value = text; setOpen(true); setTimeout(() => { ta.focus(); ta.select(); }, 50); }
-  if (!msgUrl) { toast(ok ? 'Order copied! Paste it in a message to our Facebook page.' : 'Copy your order from the box in Your box, then message our Facebook page.'); return; }
-  if (!win) location.href = msgUrl;
-  toast(text ? (ok ? 'Order copied! In Messenger, tap the message box, then Paste and Send.' : 'Copy your order from Your box, then paste it in Messenger.') : 'Messenger is opening. Add flavours to your box to send a ready-made order.');
+  if (!text) { if (msgUrl && !window.open(msgUrl, '_blank')) location.href = msgUrl; toast('Messenger is opening. Add flavours to your box to send an order.'); return; }
+  // 1) copy while the tap is still active and this page still has focus
+  let ok = copySync(text);
+  if (!ok && navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+  // 2) open Messenger with the order already typed in where supported
+  const url = msgUrl ? `${msgUrl}?text=${encodeURIComponent(text)}` : '';
+  man.hidden = ok;
+  if (!ok) { const ta = document.getElementById('bpManualText'); ta.value = text; setOpen(true); }
+  if (!url) { toast(ok ? 'Order copied! Paste it in a message to our Facebook page.' : 'Copy your order from the box in Your box, then message our Facebook page.'); return; }
+  const win = window.open(url, '_blank');           // ('noopener' would make this return null and double-open)
+  if (win) { try { win.opener = null; } catch (_) {} } else setTimeout(() => { location.href = url; }, ok ? 600 : 0);
+  toast(ok ? 'Order copied! If it isn’t already typed in Messenger, tap the message box, Paste, then Send.' : 'In Messenger, tap Send if your order is typed in. If not, copy it from Your box and paste it.', 7000);
 }
 bpCopy.addEventListener('click', sendOrder);
 document.querySelectorAll('[data-msg]').forEach(a => {
