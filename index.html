@@ -1321,7 +1321,7 @@ gridEl.innerHTML = Object.entries(FL).map(([id, f], i) => `
     <span class="chip ${f.group === 'sig' ? 'sig' : ''}">${f.group === 'new' ? 'New' : 'Signature'}</span>
     <div class="art t-${f.crown.type}" style="--tc:${f.crown.c};--abg:${artBg[i % 4]}">
       <i class="b"></i><i class="c"></i><i class="t"></i>
-      <img src="images/flavors/${id}.jpg" alt="${f.name} ensaymada" loading="lazy">
+      <img src="images/flavors/sm/${id}.webp" alt="${f.name} ensaymada" loading="lazy" decoding="async" width="640" height="640">
     </div>
     <h3>${f.name}</h3><p>${f.desc}</p>
     <div class="add" data-id="${id}"><button class="addbtn" type="button">Add to box</button><span class="qty"><button type="button" data-d="-1" aria-label="One less ${f.name}">−</button><b>0</b><button type="button" data-d="1" aria-label="One more ${f.name}">+</button></span></div>
@@ -1341,7 +1341,7 @@ fillTrack('mqA', mA); fillTrack('mqA2', mA); fillTrack('mqB', mB); fillTrack('mq
 
 /* lineup gallery from the flavour images */
 document.getElementById('lineup').innerHTML = Object.entries(FL).map(([id, f], i) =>
-  `<figure class="tilt rv" style="--r:${rots[i]}deg;--d:${i % 4}" data-file="images/flavors/${id}.jpg"><img src="images/flavors/${id}.jpg" alt="${f.name} ensaymada" loading="lazy"><figcaption>${f.name}</figcaption></figure>`).join('');
+  `<figure class="tilt rv" style="--r:${rots[i]}deg;--d:${i % 4}" data-file="images/flavors/${id}.jpg"><img src="images/flavors/sm/${id}.webp" alt="${f.name} ensaymada" loading="lazy" decoding="async" width="640" height="640"><figcaption>${f.name}</figcaption></figure>`).join('');
 document.querySelectorAll('#lineup .tilt').forEach(fig => { const img = fig.querySelector('img'); const gone = () => fig.remove(); img.addEventListener('error', gone); if (img.complete && !img.naturalWidth) gone(); });
 
 /* tactile photo cards */
@@ -1392,7 +1392,7 @@ const scnEls = dishEls.map((el, idx) => {
   }).join('');
   const d = document.createElement('div');
   d.className = 'scn'; d.style.color = el.dataset.ink;
-  d.innerHTML = `<div class="scn-photo" style="background-image:url('images/flavors/${id}.jpg')"></div><div class="scn-light"></div><div class="scn-ring"></div>${items}`;
+  d.innerHTML = `<div class="scn-photo" style="background-image:url('images/flavors/sm/${id}.webp')"></div><div class="scn-light"></div><div class="scn-ring"></div>${items}`;
   document.getElementById('scenes').appendChild(d);
   d._spr = [...d.querySelectorAll('.bgs')].map(el => ({ el, dx: +el.style.getPropertyValue('--dx'), dy: +el.style.getPropertyValue('--dy'), z: +el.style.getPropertyValue('--z'), r: +el.style.getPropertyValue('--r') }));
   return d;
@@ -1623,7 +1623,7 @@ function renderBox() {
   document.getElementById('bpBoxes').innerHTML = sizes.map(sz => `<i class="${sz === 6 ? 'six' : ''}">${Array.from({ length: sz }, () => `<u class="${filled-- > 0 ? 'f' : ''}"></u>`).join('')}</i>`).join('');
   document.getElementById('bpTotal').innerHTML = n ? `<span>${n} pc${n > 1 ? 's' : ''} · ${boxLabel(pk)} × ${peso(PRICES[boxSize])}${left ? `<br>${left} more fit at no extra cost` : ''}</span><b>${peso(pk.cost)}</b>` : '';
   const ids = Object.keys(box);
-  bpList.innerHTML = ids.length ? ids.map(id => `<li data-id="${id}">${photoOk[id] !== false ? `<img src="images/flavors/${id}.jpg" alt="" onerror="this.outerHTML='<i class=dot style=background:${FL[id].crown.c}></i>'">` : ''}<span>${esc(FL[id].name)}</span>${qtyHTML(id, box[id])}</li>`).join('') : '<li class="bp-empty" style="background:none">Add flavours from the menu to start.</li>';
+  bpList.innerHTML = ids.length ? ids.map(id => `<li data-id="${id}">${photoOk[id] !== false ? `<img src="images/flavors/xs/${id}.webp" alt="" decoding="async" onerror="this.outerHTML='<i class=dot style=background:${FL[id].crown.c}></i>'">` : ''}<span>${esc(FL[id].name)}</span>${qtyHTML(id, box[id])}</li>`).join('') : '<li class="bp-empty" style="background:none">Add flavours from the menu to start.</li>';
   bpCopy.disabled = n === 0; bpCopy.style.opacity = n ? 1 : 0.45;
   try { localStorage.setItem('sd-box', JSON.stringify(box)); } catch (_) {}
 }
@@ -1758,7 +1758,7 @@ setSize(boxSize);
 /* ---------- hero flavour avatars ---------- */
 {
   const av = document.getElementById('avatars');
-  av.innerHTML = Object.entries(FL).map(([id, f]) => `<a href="#" data-id="${id}" title="${f.name}" aria-label="${f.name}"><img src="images/flavors/${id}.jpg" alt="" loading="lazy"></a>`).join('') + `<span>${Object.keys(FL).length} flavours</span>`;
+  av.innerHTML = Object.entries(FL).map(([id, f]) => `<a href="#" data-id="${id}" title="${f.name}" aria-label="${f.name}"><img src="images/flavors/xs/${id}.webp" alt="" loading="lazy" decoding="async" width="160" height="160"></a>`).join('') + `<span>${Object.keys(FL).length} flavours</span>`;
   av.addEventListener('click', ev => { const a = ev.target.closest('a'); if (!a) return; ev.preventDefault(); goToFlavor(a.dataset.id); });
 }
 
@@ -1795,7 +1795,7 @@ setSize(boxSize);
     const m = MOODS[mi], id = m.list[k % m.list.length], f = FL[id];
     img.classList.add('swap');
     setTimeout(() => {
-      img.src = `images/flavors/${id}.jpg`; img.alt = `${f.name} ensaymada`;
+      img.decoding = 'async'; img.src = `images/flavors/sm/${id}.webp`; img.alt = `${f.name} ensaymada`;
       nameEl.textContent = f.name; descEl.textContent = f.desc; tagEl.textContent = m.tag;
       countEl.textContent = `${(k % m.list.length) + 1} of ${m.list.length}`;
       pickEl.style.setProperty('--pc', (STAGE[id] || {}).glow || '#ffd9b0');
