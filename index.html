@@ -1704,10 +1704,26 @@ async function copyText(text) {
   if (copySync(text)) return true;
   try { await navigator.clipboard.writeText(text); return true; } catch (_) { return false; }
 }
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
+const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//i.test(navigator.userAgent);
+/* Open the chat in the Messenger app.
+   Android: an intent link hands m.me straight to the Messenger app (package com.facebook.orca), keeping the typed order;
+            without the app installed it falls back to the m.me web page.
+   iPhone and computers: unchanged (new tab; iPhone hands m.me to the Messenger app). */
+function openMessenger(url) {
+  window.__lastMsgUrl = url;
+  if (IS_ANDROID) {
+    const u = new URL(url);
+    const intent = `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=com.facebook.orca;S.browser_fallback_url=${encodeURIComponent(url)};end`;
+    window.__lastMsgUrl = intent; location.href = intent; return;
+  }
+  const win = window.open(url, '_blank');
+  if (win) { try { win.opener = null; } catch (_) {} } else location.href = url;
+}
 function sendOrder() {
   const text = orderText();
   const man = document.getElementById('bpManual');
-  if (!text) { if (msgUrl && !window.open(msgUrl, '_blank')) location.href = msgUrl; toast('Messenger is opening. Add flavours to your box to send an order.'); return; }
+  if (!text) { if (msgUrl) openMessenger(msgUrl); toast('Messenger is opening. Add flavours to your box to send an order.'); return; }
   const miss = missingDetails();
   if (miss.length) {
     miss.forEach(id => F(id).classList.add('bad'));
@@ -1723,8 +1739,7 @@ function sendOrder() {
   man.hidden = ok;
   if (!ok) { const ta = document.getElementById('bpManualText'); ta.value = text; setOpen(true); }
   if (!url) { toast(ok ? 'Order copied! Paste it in a message to our Facebook page.' : 'Copy your order from the box in Your box, then message our Facebook page.'); return; }
-  const win = window.open(url, '_blank');           // ('noopener' would make this return null and double-open)
-  if (win) { try { win.opener = null; } catch (_) {} } else setTimeout(() => { location.href = url; }, ok ? 600 : 0);
+  openMessenger(url);
   toast(ok ? 'Order copied! If it isn’t already typed in Messenger, tap the message box, Paste, then Send.' : 'In Messenger, tap Send if your order is typed in. If not, copy it from Your box and paste it.', 7000);
 }
 bpCopy.addEventListener('click', sendOrder);
