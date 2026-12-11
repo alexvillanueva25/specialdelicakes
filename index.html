@@ -687,6 +687,26 @@
   .sticker .chip{color:#fff}
   footer[data-logo]::before{box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 0 8px rgba(246,169,189,.45),0 16px 34px rgba(0,0,0,.35)}
   .mq.a{background:var(--rose)!important;color:#fff!important}
+  /* ===== order details form ===== */
+  .bp-form{border:0;margin:16px 0 14px;padding:16px 0 0;border-top:1px dashed rgba(42,15,10,.18);display:grid;gap:12px;min-width:0}
+  .bp-form legend{font:800 1.05rem var(--display);letter-spacing:-.02em;padding:0;margin-bottom:10px;float:left;width:100%}
+  .bp-form .f{display:grid;gap:6px;min-width:0}
+  .bp-form .f>span{font:700 .82rem var(--sans);color:#5a3f33}
+  .bp-form i{font-style:normal;color:var(--rose,#c9456a)}
+  .bp-form input,.bp-form textarea{width:100%;min-height:46px;padding:11px 14px;border-radius:14px;border:1px solid rgba(42,15,10,.16);background:#fff;
+    font:500 16px/1.35 var(--sans);color:var(--cocoa,#2a0f0a);resize:vertical}
+  .bp-form textarea{min-height:64px}
+  .bp-form input:focus,.bp-form textarea:focus{outline:none;border-color:var(--rose,#c9456a);box-shadow:0 0 0 4px rgba(201,69,106,.15)}
+  .bp-form .bad{border-color:#d33a4f!important;box-shadow:0 0 0 4px rgba(211,58,79,.15)!important}
+  .bp-form .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:rgba(42,15,10,.07)}
+  .seg button{min-height:42px;border:0;border-radius:999px;background:none;font:700 .92rem var(--sans);color:#5a3f33;cursor:pointer;transition:background .25s,color .25s}
+  .seg button[aria-checked="true"]{background:linear-gradient(135deg,#ea7491,#c9456a);color:#fff;box-shadow:0 4px 12px rgba(201,69,106,.3)}
+  .seg button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .f-hint{font-size:.78rem;color:#7a5a4c}
+  .bp-form [hidden]{display:none!important}
+  #boxPanel{overscroll-behavior:contain}
+  @media (max-width:760px){#boxPanel{max-height:calc(100dvh - 110px)}}
 </style>
 </head>
 <body>
@@ -721,6 +741,22 @@
   <p class="bp-note" id="bpNote"></p>
   <ul id="bpList"></ul>
   <div class="bp-total" id="bpTotal" aria-live="polite"></div>
+  <fieldset class="bp-form" id="bpForm">
+    <legend>Your details</legend>
+    <label class="f"><span>Name <i>*</i></span><input id="fName" type="text" autocomplete="name" maxlength="60" placeholder="Juan Dela Cruz" required></label>
+    <label class="f"><span>Mobile number</span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09XX XXX XXXX"></label>
+    <div class="f"><span>Pickup or delivery <i>*</i></span>
+      <div class="seg" role="radiogroup" aria-label="Pickup or delivery">
+        <button type="button" role="radio" aria-checked="true" data-m="Pickup">Pickup</button><button type="button" role="radio" aria-checked="false" data-m="Delivery">Delivery</button>
+      </div></div>
+    <label class="f" id="fAddrWrap" hidden><span>Delivery address <i>*</i></span><textarea id="fAddr" rows="2" autocomplete="street-address" maxlength="200" placeholder="House no., street, barangay, city, landmark"></textarea></label>
+    <div class="f2">
+      <label class="f"><span>Date <i>*</i></span><input id="fDate" type="date" required></label>
+      <label class="f"><span>Time</span><input id="fTime" type="time"></label>
+    </div>
+    <label class="f"><span>Notes</span><textarea id="fNotes" rows="2" maxlength="300" placeholder="Dedication, allergies, special requests…"></textarea></label>
+    <p class="f-hint"><i>*</i> required. Saved on this phone only, for your next order.</p>
+  </fieldset>
   <label class="bp-manual" id="bpManual" hidden>Copy this and paste it in Messenger:<textarea id="bpManualText" readonly rows="7"></textarea></label>
   <div class="bp-actions"><button class="btn maroon" id="bpCopy" type="button"><svg class="msg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.4c0 2.9 1.4 5.5 3.6 7.2V22l3.3-1.8c1 .3 2 .4 3.1.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2Zm1 12.6-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8Z"/></svg><span>Send order on Messenger</span></button><a class="btn line" href="#order" id="bpHow">How to order</a><button class="bp-clear" id="bpClear" type="button">Clear</button></div>
 </aside>
@@ -811,11 +847,11 @@
     <div class="band-head center">
       <span class="sticker-tag">Order</span>
       <h2 class="big">Get a box.</h2>
-      <p class="lede">Build your box, tap “Send order on Messenger”, then paste and send. That's it.</p>
+      <p class="lede">Build your box, add your details, then tap “Send order on Messenger”. Your order arrives already typed in. Just tap Send.</p>
     </div>
     <div class="steps">
       <div class="step rv" style="--rot:-2deg;--d:0"><b>1</b><h3>Build your box</h3><p>Add flavours from the menu. New flavours and signatures can share a box.</p></div>
-      <div class="step rv" style="--rot:1.5deg;--d:1"><b>2</b><h3>Send on Messenger</h3><p>Tap “Send order on Messenger” in Your box. Your order is copied and our chat opens: just paste and send.</p></div>
+      <div class="step rv" style="--rot:1.5deg;--d:1"><b>2</b><h3>Send on Messenger</h3><p>In Your box, add your name, pickup or delivery and date, then tap “Send order on Messenger”. Your order is typed in for you: just tap Send.</p></div>
       <div class="step rv" style="--rot:-1deg;--d:2"><b>3</b><h3>Enjoy it fresh</h3><p>We confirm your order and when it's ready. Best eaten the same day.</p></div>
     </div>
     <div class="order-cta">
@@ -1628,7 +1664,34 @@ const toast = (msg, ms = 5200) => { toastEl.textContent = msg; toastEl.classList
 function orderText() {
   const n = total(); if (!n) return '';
   const pk = packBoxes(n), lines = Object.keys(box).map(id => `• ${box[id]} × ${FL[id].name}`);
-  return `Hi Special Delicakes! I'd like to order ${boxLabel(pk)} (${n} pcs) of ensaymada:\n${lines.join('\n')}\nTotal: ${peso(pk.cost)}\n\nName:\nPickup or delivery:\nDate/time:\nThank you!`;
+  const d = details(), fmtD = v => { if (!v) return ''; const [y, m, dd] = v.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString('en-PH', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }); };
+  const fmtT = v => { if (!v) return ''; let [h, mi] = v.split(':').map(Number); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return `${h}:${String(mi).padStart(2, '0')} ${ap}`; };
+  const info = [`Name: ${d.name}`, d.phone && `Mobile: ${d.phone}`, `${d.method}${d.method === 'Delivery' ? ` to: ${d.addr}` : ''}`,
+    `Date: ${fmtD(d.date)}${d.time ? ` at ${fmtT(d.time)}` : ''}`, d.notes && `Notes: ${d.notes}`].filter(Boolean);
+  return `Hi Special Delicakes! I'd like to order ${boxLabel(pk)} (${n} pcs) of ensaymada:\n${lines.join('\n')}\nTotal: ${peso(pk.cost)}\n\n${info.join('\n')}\n\nThank you!`;
+}
+/* ---------- customer details ---------- */
+const F = id => document.getElementById(id);
+let method = 'Pickup';
+function details() { return { name: F('fName').value.trim(), phone: F('fPhone').value.trim(), method, addr: F('fAddr').value.trim(), date: F('fDate').value, time: F('fTime').value, notes: F('fNotes').value.trim() }; }
+function setMethod(m) {
+  method = m; document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.m === m)));
+  F('fAddrWrap').hidden = m !== 'Delivery'; saveDetails();
+}
+function saveDetails() { try { const d = details(); delete d.date; delete d.time; delete d.notes; localStorage.setItem('sd-details', JSON.stringify(d)); } catch (_) {} }
+{
+  const today = new Date(), iso = new Date(today.getTime() - today.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  F('fDate').min = iso;
+  try { const d = JSON.parse(localStorage.getItem('sd-details') || '{}'); if (d.name) F('fName').value = d.name; if (d.phone) F('fPhone').value = d.phone; if (d.addr) F('fAddr').value = d.addr; if (d.method) setMethod(d.method); } catch (_) {}
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setMethod(b.dataset.m)));
+  ['fName', 'fPhone', 'fAddr', 'fDate', 'fTime', 'fNotes'].forEach(id => F(id).addEventListener('input', () => { F(id).classList.remove('bad'); saveDetails(); }));
+}
+function missingDetails() {
+  const d = details(), miss = [];
+  if (!d.name) miss.push('fName');
+  if (method === 'Delivery' && !d.addr) miss.push('fAddr');
+  if (!d.date) miss.push('fDate');
+  return miss;
 }
 function copySync(text) {            // works inside the tap on iPhone and Android, before the page loses focus
   const ta = document.createElement('textarea');
@@ -1645,6 +1708,13 @@ function sendOrder() {
   const text = orderText();
   const man = document.getElementById('bpManual');
   if (!text) { if (msgUrl && !window.open(msgUrl, '_blank')) location.href = msgUrl; toast('Messenger is opening. Add flavours to your box to send an order.'); return; }
+  const miss = missingDetails();
+  if (miss.length) {
+    miss.forEach(id => F(id).classList.add('bad'));
+    setOpen(true); const el = F(miss[0]); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => el.focus({ preventScroll: true }), 350);
+    const nm = miss.map(id => ({ fName: 'name', fAddr: 'delivery address', fDate: 'date' }[id])); toast('Please fill in your ' + (nm.length > 1 ? nm.slice(0, -1).join(', ') + ' and ' + nm.at(-1) : nm[0]) + ' first.');
+    return;
+  }
   // 1) copy while the tap is still active and this page still has focus
   let ok = copySync(text);
   if (!ok && navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
