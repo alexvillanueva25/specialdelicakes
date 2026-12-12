@@ -708,6 +708,65 @@
   #boxPanel{overscroll-behavior:contain}
   @media (max-width:760px){#boxPanel{max-height:calc(100dvh - 110px)}}
 </style>
+
+<style id="polish">
+  /* ===== Polish pass (sample) ===== */
+  .band-head{position:relative}
+  .band-head::before{content:"";position:absolute;inset:-30px auto auto 50%;width:min(520px,80vw);aspect-ratio:2/1;translate:-50% 0;z-index:-1;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(238,124,108,.18),transparent 70%), radial-gradient(closest-side at 70% 60%,rgba(237,163,58,.16),transparent 70%);filter:blur(6px)}
+  h2.big em{font-style:italic}
+
+  /* order */
+  .ord-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1080px;margin:clamp(28px,5vw,56px) auto 0}
+  .ord-steps{list-style:none;margin:0;padding:clamp(26px,3.6vw,44px);border-radius:34px;color:#fff4e2;position:relative;overflow:hidden;
+    background:radial-gradient(120% 90% at 100% 0%,#7a3b26 0,transparent 55%),linear-gradient(160deg,#4e2a1b,#2e170e);box-shadow:0 30px 60px -24px rgba(46,23,14,.6)}
+  .ord-steps::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:var(--grad);opacity:.22;filter:blur(2px)}
+  .ord-steps li{display:flex;gap:18px;align-items:flex-start;position:relative;padding-bottom:26px}
+  .ord-steps li:not(.ord-fresh):not(:nth-child(3))::before{content:"";position:absolute;left:23px;top:50px;bottom:4px;width:2px;background:repeating-linear-gradient(#f6c453 0 6px,transparent 6px 12px);opacity:.55}
+  .ord-steps b{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;font:800 1.25rem var(--display);box-shadow:0 0 0 5px rgba(255,244,226,.08)}
+  .ord-steps h3{font:800 1.35rem/1.1 var(--display);letter-spacing:-.02em;margin:4px 0 6px;color:#fff4e2;text-transform:none}
+  .ord-steps p{color:rgba(255,244,226,.74);margin:0}
+  .ord-fresh{align-items:center!important;gap:10px!important;padding:16px 18px!important;margin-top:4px;border-radius:18px;background:rgba(255,244,226,.08);font-weight:700;color:#f6d38a}
+  .ord-fresh svg{width:22px;height:22px;fill:#ee7c6c;flex:none}
+
+  .phone{margin:0;justify-self:center;width:min(340px,100%);border-radius:38px;background:#fff;padding:12px;box-shadow:0 0 0 1px rgba(42,15,10,.06),0 40px 70px -30px rgba(74,38,24,.55);rotate:2deg;transition:rotate .5s cubic-bezier(.2,.8,.2,1)}
+  .phone:hover{rotate:0deg}
+  .ph-top{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;border-bottom:1px solid #f0e6e0}
+  .ph-top img{width:36px;height:36px;border-radius:50%}
+  .ph-top strong{display:block;font:800 .95rem var(--sans);color:#2a0f0a}
+  .ph-top small{font-size:.75rem;color:#8a7067}
+  .ph-body{padding:14px 10px 6px;background:linear-gradient(#fff,#fdf7f4);min-height:250px}
+  .ph-day{text-align:center;font-size:.72rem;font-weight:700;color:#a08a80;margin:0 0 12px}
+  .ph-bubble{margin-left:auto;max-width:88%;background:linear-gradient(160deg,#a855f7,#0a7cff);color:#fff;border-radius:20px 20px 6px 20px;padding:12px 14px;font-size:.86rem;line-height:1.45}
+  .ph-hint{text-align:right;font-size:.72rem;font-weight:700;color:#c9456a;margin:8px 4px 0}
+  .ph-input{display:flex;align-items:center;gap:10px;padding:10px 6px 4px}
+  .ph-input span{flex:1;border-radius:999px;background:#f3eeeb;padding:9px 14px;color:#a08a80;font-size:.85rem}
+  .ph-input i{font-style:normal;font-weight:800;color:#0a7cff;padding:8px 10px;border-radius:999px;background:rgba(10,124,255,.08);animation:sendPulse 2.4s ease-in-out infinite}
+  @keyframes sendPulse{0%,100%{box-shadow:0 0 0 0 rgba(10,124,255,.35)}50%{box-shadow:0 0 0 8px rgba(10,124,255,0)}}
+
+  /* reviews */
+  .rev-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1080px;margin:0 auto}
+  .rev-intro{padding:clamp(26px,3.6vw,44px);border-radius:34px;color:#fff;position:relative;overflow:hidden;
+    background:radial-gradient(90% 70% at 0% 100%,rgba(237,163,58,.55),transparent 60%),linear-gradient(150deg,#d24a72,#ee7c6c);box-shadow:0 30px 60px -26px rgba(201,69,106,.65)}
+  .rev-intro::after{content:"★";position:absolute;right:-18px;top:-40px;font-size:220px;line-height:1;color:rgba(255,255,255,.12);rotate:14deg}
+  .rev-intro .sticker-tag{color:#fff!important}
+  .rev-intro .sticker-tag::before{color:#ffe08a;background:linear-gradient(90deg,#ffe08a,rgba(255,255,255,.3)) right center/32px 2px no-repeat!important}
+  .rev-intro h2.big{color:#fff;margin:.3em 0 .35em;text-align:left}
+  .rev-intro h2.big em{background:none!important;-webkit-text-fill-color:#ffe08a;color:#ffe08a}
+  .rev-intro p{color:rgba(255,255,255,.9);max-width:36ch}
+  .rev-perks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+  .rev-perks li{display:flex;align-items:center;gap:12px;font-weight:700}
+  .rev-perks span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);font:800 .9rem var(--display)}
+  .rev-grid .rev-card{margin:0;max-width:none}
+  .review{padding-top:12vh}
+
+  @media (max-width:860px){
+    .ord-grid,.rev-grid{grid-template-columns:1fr}
+    .phone{rotate:0deg;width:min(320px,100%)}
+    .ord-steps{border-radius:28px}
+  }
+  @media (prefers-reduced-motion:reduce){.ph-input i{animation:none}.phone{rotate:0deg}}
+</style>
 </head>
 <body>
 
@@ -796,7 +855,7 @@
     <div class="mq b rev"><div class="track" id="mqB"></div><div class="track" id="mqB2"></div></div>
   </section>
 
-  <section class="band crave" id="crave" data-bg="#fff4e2" data-glow="#f6d3a6" data-ink="#21110b" style="color:#21110b">
+  <section class="band crave" id="crave" data-bg="#fdebe6" data-glow="#f6d3a6" data-ink="#21110b" style="color:#21110b">
     <div class="crave-grid">
       <div>
         <span class="sticker-tag">Flavour finder</span>
@@ -843,16 +902,28 @@
     <div class="car-wrap"><button class="car-btn prev" type="button" aria-label="Scroll left">←</button><div class="gallery" id="lineup"></div><button class="car-btn next" type="button" aria-label="Scroll right">→</button></div>
   </section>
 
-  <section class="band visit" id="order" data-bg="#f6e8d3" data-glow="#f0c27a" data-ink="#2a0f0a" style="color:#2a0f0a">
+  <section class="band visit" id="order" data-bg="#fde6e2" data-glow="#f0c27a" data-ink="#2a0f0a" style="color:#2a0f0a">
     <div class="band-head center">
       <span class="sticker-tag">Order</span>
-      <h2 class="big">Get a box.</h2>
-      <p class="lede">Build your box, add your details, then tap “Send order on Messenger”. Your order arrives already typed in. Just tap Send.</p>
+      <h2 class="big">Ordering is <em>easy.</em></h2>
+      <p class="lede">No app, no account. Three taps and your order lands in our Messenger, written out for you.</p>
     </div>
-    <div class="steps">
-      <div class="step rv" style="--rot:-2deg;--d:0"><b>1</b><h3>Build your box</h3><p>Add flavours from the menu. New flavours and signatures can share a box.</p></div>
-      <div class="step rv" style="--rot:1.5deg;--d:1"><b>2</b><h3>Send on Messenger</h3><p>In Your box, add your name, pickup or delivery and date, then tap “Send order on Messenger”. Your order is typed in for you: just tap Send.</p></div>
-      <div class="step rv" style="--rot:-1deg;--d:2"><b>3</b><h3>Enjoy it fresh</h3><p>We confirm your order and when it's ready. Best eaten the same day.</p></div>
+    <div class="ord-grid">
+      <ol class="ord-steps rv">
+        <li><b>1</b><div><h3>Build your box</h3><p>Pick any mix of flavours. Box of 4 for ₱250, box of 6 for ₱350.</p></div></li>
+        <li><b>2</b><div><h3>Add your details</h3><p>Name, pickup or delivery, and the date you want it.</p></div></li>
+        <li><b>3</b><div><h3>Tap Send on Messenger</h3><p>Your order is already typed in. We reply to confirm.</p></div></li>
+        <li class="ord-fresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg>Baked fresh to order. Best eaten the same day.</li>
+      </ol>
+      <figure class="phone rv" style="--d:1" aria-label="Example of an order arriving in Messenger">
+        <div class="ph-top"><img src="images/logo.webp" alt="" width="36" height="36"><div><strong>Special Delicakes</strong><small>Typically replies within an hour</small></div></div>
+        <div class="ph-body">
+          <p class="ph-day">Today</p>
+          <div class="ph-bubble">Hi Special Delicakes! I'd like to order 1 box of 4:<br>• 2 × Ube<br>• 2 × Cheese<br><b>Total: ₱250</b><br><br>Name: Juan<br>Pickup · Sat, Dec 19 at 3:00 PM<br>Thank you!</div>
+          <p class="ph-hint">Typed in for you</p>
+        </div>
+        <div class="ph-input"><span>Aa</span><i>Send</i></div>
+      </figure>
     </div>
     <div class="order-cta">
       <a class="btn maroon" href="#order" data-msg><svg class="msg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.4c0 2.9 1.4 5.5 3.6 7.2V22l3.3-1.8c1 .3 2 .4 3.1.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2Zm1 12.6-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8Z"/></svg><span>Message us on Messenger</span></a>
@@ -860,13 +931,19 @@
     </div>
   </section>
 
-  <section class="band review" id="review" data-bg="#fff4e2" data-glow="#f3cf96" data-ink="#2a0f0a" style="color:#2a0f0a">
-    <div class="band-head center">
+  <section class="band review" id="review" data-bg="#fff1d6" data-glow="#f3cf96" data-ink="#2a0f0a" style="color:#2a0f0a">
+    <div class="rev-grid">
+    <div class="rev-intro rv">
       <span class="sticker-tag">Reviews</span>
-      <h2 class="big">Loved your box?</h2>
-      <p class="lede">Your review helps other ensaymada lovers find us. It only takes a minute.</p>
+      <h2 class="big">Loved your <em>box?</em></h2>
+      <p>We're a small home bakery, and every review helps other ensaymada lovers find us. It only takes a minute.</p>
+      <ul class="rev-perks">
+        <li><span>1</span>Tap the stars</li>
+        <li><span>2</span>Tell us what you loved</li>
+        <li><span>3</span>Paste it on our Facebook page</li>
+      </ul>
     </div>
-    <form class="rev-card" id="revForm" novalidate>
+    <form class="rev-card rv" style="--d:1" id="revForm" novalidate>
       <fieldset class="rev-stars" aria-label="Your rating">
         <legend>How was it?</legend>
         <div class="stars" role="radiogroup" aria-label="Rating out of 5">
@@ -882,6 +959,7 @@
       </div>
       <p class="rev-note">Your words are copied for you, so you can paste them on our Facebook page.</p>
     </form>
+    </div>
   </section>
 </main>
 
