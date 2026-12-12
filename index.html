@@ -8,6 +8,8 @@
 <link rel="apple-touch-icon" href="images/logo-512.webp">
 <meta name="claude:search" content="A bold, playful 3D bakery website for a homemade ensaymada brand. Every one of the twelve flavours gets a pinned scroll section where the cream-topped bun explodes into labelled layers, with handwritten callouts, giant lettering behind it and bold flat colour backgrounds that crossfade. Includes a flavour jump rail, a mood-based flavour finder, a sticker-card menu where visitors build a box and copy their order, scroll-reactive marquees, a photo gallery and an order section. A scroll-driven street-food style landing page: a Three.js bun in the hero, then real flavour photos whose topping and cream lift off in 3D layers over themed ingredient backgrounds.">
 <meta name="description" content="Special Delicakes homemade ensaymada. Scroll and watch each flavour explode into its layers: coiled brioche, whipped cream, crumble and crown.">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="modulepreload" href="https://unpkg.com/three@0.170.0/build/three.module.min.js" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Lobster&display=swap" rel="stylesheet">
@@ -775,7 +777,7 @@
   <div class="ld-bar"><i id="ldBar"></i></div>
   <div class="ld-num" id="ldNum">0</div>
 </div>
-<script>setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('done')},9000)</script>
+<script>setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('done')},6000)</script>
 
 <div id="scenes" aria-hidden="true"></div>
 <div id="rays" aria-hidden="true"></div>
@@ -975,7 +977,7 @@
 
 <script type="importmap">
 { "imports": {
-  "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+  "three": "https://unpkg.com/three@0.170.0/build/three.module.min.js",
   "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
 }}
 </script>
@@ -988,7 +990,8 @@ document.documentElement.classList.add('js');
 const canvas = document.getElementById('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 const lowPower = matchMedia('(pointer: coarse)').matches || innerWidth <= 760;
-renderer.setPixelRatio(Math.min(devicePixelRatio, lowPower ? 1.5 : 2));
+const conn = navigator.connection || {}, slowNet = !!conn.saveData || /2g/.test(conn.effectiveType || '') || (navigator.deviceMemory || 8) <= 2;
+renderer.setPixelRatio(Math.min(devicePixelRatio, slowNet ? 1 : lowPower ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.shadowMap.enabled = true;
@@ -1003,7 +1006,7 @@ const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 10
 
 scene.add(new THREE.HemisphereLight(0xfff6ea, 0x8a5a33, 0.55));
 const key = new THREE.DirectionalLight(0xfff0dc, 2.9);
-key.position.set(4, 9, 5); key.castShadow = true; key.shadow.mapSize.set(lowPower ? 1024 : 2048, lowPower ? 1024 : 2048);
+key.position.set(4, 9, 5); key.castShadow = true; key.shadow.mapSize.set(slowNet ? 512 : lowPower ? 1024 : 2048, slowNet ? 512 : lowPower ? 1024 : 2048);
 Object.assign(key.shadow.camera, { left: -5, right: 5, top: 6, bottom: -6, near: 1, far: 30 });
 key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 8;
 scene.add(key);
@@ -1470,7 +1473,7 @@ const scnEls = dishEls.map((el, idx) => {
   }).join('');
   const d = document.createElement('div');
   d.className = 'scn'; d.style.color = el.dataset.ink;
-  d.innerHTML = `<div class="scn-photo" style="background-image:url('images/flavors/sm/${id}.webp')"></div><div class="scn-light"></div><div class="scn-ring"></div>${items}`;
+  d.innerHTML = `<div class="scn-photo" style="background-image:url('images/flavors/xs/${id}.webp')"></div><div class="scn-light"></div><div class="scn-ring"></div>${items}`;
   document.getElementById('scenes').appendChild(d);
   d._spr = [...d.querySelectorAll('.bgs')].map(el => ({ el, dx: +el.style.getPropertyValue('--dx'), dy: +el.style.getPropertyValue('--dy'), z: +el.style.getPropertyValue('--z'), r: +el.style.getPropertyValue('--r') }));
   return d;
